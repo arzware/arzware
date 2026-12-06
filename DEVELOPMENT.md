@@ -40,6 +40,7 @@ Security headers and caching live in `public/_headers`. The build keeps the Cont
 | Design system | `public/assets/styles.css` |
 | Motion (WebGL ribbons and pillar art, rotating word), menu, tabs, contact form | `public/assets/site.js` |
 | Social share image and app icons | `public/og-image.png`, `public/icon-*.png`, `public/apple-touch-icon.png` |
+| Logo (header and footer: mark + wordmark; intro loader: one transparent layer per colour) | `public/brand/arzware-mark.png`, `arzware-wordmark.png`, `loader-*.png`; markup in `src/partials/logo.html` and `loader.html` |
 
 Placeholders available in any page or partial: `{{wa}}` (WhatsApp link with prefilled message), `{{waicon}}`, `{{logo}}`, `{{> partial-name}}`. The build fails if a placeholder is left unreplaced.
 
