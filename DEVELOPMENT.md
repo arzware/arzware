@@ -35,14 +35,23 @@ Security headers and caching live in `public/_headers`. The build keeps the Cont
 |---|---|
 | Page layout (head, header, footer slots) | `src/layout.html` |
 | Header (with announcement bar), footer, closing CTA, logo | `src/partials/` |
-| Pages | `src/pages/` (`about.html` becomes `/about/`) |
-| The 9 service pages | `src/data/services.mjs` (copy) + `src/service-template.mjs` (layout) |
+| Pages | `src/pages/` (`about.html` becomes `/about/`; About also holds the approach: `#steps`, `#report`, `#ai`, `#build-or-connect`, `#principles`) |
+| Products (Home and the Products and services page) | `src/data/products.mjs`, placed with `{{products:home}}` / `{{products:page}}` |
+| The 9 service pages | `src/data/services.mjs` (copy) + `src/service-template.mjs` (layout); the list lives on `/services/` (Products and services) |
 | Design system | `public/assets/styles.css` |
 | Motion (WebGL ribbons and pillar art, rotating word), menu, tabs, contact form | `public/assets/site.js` |
+| 3D map of the Arab world (Home, "Who you work with") | `public/assets/arab-map.js` (raw WebGL, no libraries); assets in `public/assets/map/`, rebuilt with `tools/map/build-map-assets.py` (see its header for the public-domain sources) |
+| Redirects (`/approach/` now lives in `/about/`) | `public/_redirects` (Cloudflare), plus `public/approach/index.html` as a fallback for other hosts and `npm run dev` |
 | Social share image and app icons | `public/og-image.png`, `public/icon-*.png`, `public/apple-touch-icon.png` |
 | Logo (header and footer: mark + wordmark; intro loader: one transparent layer per colour) | `public/brand/arzware-mark.png`, `arzware-wordmark.png`, `loader-*.png`; markup in `src/partials/logo.html` and `loader.html` |
 
-Placeholders available in any page or partial: `{{wa}}` (WhatsApp link with prefilled message), `{{waicon}}`, `{{logo}}`, `{{> partial-name}}`. The build fails if a placeholder is left unreplaced.
+Placeholders available in any page or partial: `{{wa}}` (WhatsApp link with prefilled message), `{{waicon}}`, `{{logo}}`, `{{> partial-name}}`, `{{products:home}}`, `{{products:page}}`. The build fails if a placeholder is left unreplaced.
+
+## Phones: keep pages short
+
+Card grids stay two-up down to the smallest phones (How we work, products, services, steps, contact doors, footer links),
+section padding shrinks with the screen (`--section` in `styles.css`), and decorative art gets smaller or is hidden.
+When you add a section, check it at 390 px wide before shipping.
 
 ## SEO built in
 

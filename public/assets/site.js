@@ -110,12 +110,13 @@
   var N = 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}' +
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}';
-  /* Ribbons: 4 flowing bands with light glints racing along them and drifting sparks */
-  function ribbon(fade) {
+  /* Ribbons: 4 flowing bands with light glints racing along them and drifting sparks.
+     centered: the bands run across the whole width, and a soft veil in the middle keeps centred text readable. */
+  function ribbon(fade, centered) {
     return N + 'void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 p=vec2(uv.x*ar,uv.y);float tt=t*.55;' +
-      'vec3 bg=mix(vec3(.953,.965,.965),vec3(.992,.973,.945),1.-uv.y);vec3 col=bg;float side=smoothstep(.05,.6,uv.x);' +
+      'vec3 bg=mix(vec3(.953,.965,.965),vec3(.992,.973,.945),1.-uv.y);vec3 col=bg;float side=' + (centered ? '1.' : 'smoothstep(.05,.6,uv.x)') + ';' +
       'for(int k=0;k<4;k++){float fk=float(k);float c=.4+.1*fk+.16*sin(p.x*1.6+tt+fk*1.7)+.08*sin(p.x*3.3-tt*1.3+fk)+.06*(fbm(vec2(p.x*1.2,tt*.4+fk))-.5);' +
-      'float d=(p.y-c)*(4.+fk*1.5);float env=exp(-d*d*2.2)*smoothstep(.05,.55,uv.x+.1*fk);' +
+      'float d=(p.y-c)*(4.+fk*1.5);float env=exp(-d*d*2.2)' + (centered ? '' : '*smoothstep(.05,.55,uv.x+.1*fk)') + ';' +
       'float lines=.5+.5*sin((p.y-c)*190.+p.x*6.-tt*6.);float shade=.55+.45*sin((p.y-c)*14.+p.x*2.+tt*1.5);' +
       'vec3 a=k==0?vec3(1.,.70,.25):(k==1?vec3(1.,.44,.38):(k==2?vec3(.43,.36,.99):vec3(.93,.3,.24)));vec3 hi=k==0?vec3(1.,.86,.55):(k==1?vec3(1.,.72,.62):(k==2?vec3(.72,.68,1.):vec3(1.,.6,.5)));' +
       'vec3 rib=mix(a,hi,shade)*(.86+.14*lines);col=mix(col,rib,env*(k==2?.55:(k==3?.5:.85)));' +
@@ -123,11 +124,13 @@
       'vec2 q=p*vec2(1.,1.)+vec2(-t*.22,sin(p.x*2.+t*.6)*.05);for(int j=0;j<2;j++){float sc=14.+float(j)*10.;vec2 cell=floor(q*sc);vec2 f=fract(q*sc)-.5;' +
       'float rn=h(cell+float(j)*7.);vec2 o=vec2(h(cell+3.1),h(cell+5.7))-.5;float tw=.5+.5*sin(t*4.+rn*40.);' +
       'float dot=smoothstep(.09,.0,length(f-o*.6))*step(.82,rn)*tw;vec3 sp=rn>.94?vec3(.43,.36,.99):(rn>.88?vec3(1.,.44,.38):vec3(1.,.7,.25));col=mix(col,sp,dot*side*.9);}' +
-      'col=mix(col,bg,smoothstep(' + fade + ',.25,uv.x)*.6);gl_FragColor=vec4(col,1.);}';
+      (centered ? 'col=mix(col,bg,(1.-smoothstep(.14,.47,abs(uv.x-.5)))*' + fade + ');'
+        : 'col=mix(col,bg,smoothstep(' + fade + ',.25,uv.x)*.6);') + 'gl_FragColor=vec4(col,1.);}';
   }
   var SHADERS = {
     ribbon: ribbon('.62'),
     'ribbon-soft': ribbon('.8'),
+    'ribbon-center': ribbon('.66', true),
     art0: 'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.);float d=length(p);float w=.5+.5*sin(d*40.-t*2.);vec3 c=mix(vec3(1.,.95,.86),vec3(1.,.72,.3),smoothstep(.6,.0,d)*w);gl_FragColor=vec4(c,1.);}',
     art1: 'void main(){vec2 uv=gl_FragCoord.xy/r;float y=.5+.18*sin(uv.x*12.-t*2.)*exp(-pow((uv.x-.5)*4.,2.))+.04*sin(uv.x*40.+t*3.);float l=smoothstep(.02,.0,abs(uv.y-y));vec3 c=mix(vec3(1.,.93,.92),vec3(1.,.72,.68),uv.y);c=mix(c,vec3(1.,.36,.3),l);gl_FragColor=vec4(c,1.);}',
     art2: 'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 g=floor(uv*vec2(8.,5.));float idx=(4.-g.y)*8.+g.x;float prog=mod(t*4.,52.);float on=step(idx+.5,prog);float hs=fract(sin(dot(g,vec2(12.9,78.2)))*437.5);vec2 f=fract(uv*vec2(8.,5.));float box=step(.08,f.x)*step(.08,f.y)*step(f.x,.92)*step(f.y,.92);vec3 fillc=mix(vec3(1.,.70,.25),vec3(1.,.44,.36),step(.62,hs));vec3 c=mix(vec3(1.,.95,.88),mix(vec3(1.,.88,.74),fillc,on),box);gl_FragColor=vec4(c,1.);}',
