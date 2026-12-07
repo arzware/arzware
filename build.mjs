@@ -5,12 +5,14 @@
 // Output goes to dist/ with clean URLs (services.html -> /services/).
 // Service pages (/services/<slug>/) are generated from src/data/services.mjs via src/service-template.mjs.
 // Anywhere in a page or partial: {{wa}} = WhatsApp link with prefilled text, {{waicon}} = WhatsApp icon.
+// {{products:home}} / {{products:page}} = the product cards from src/data/products.mjs.
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { services, renderService } from './src/service-template.mjs';
 import { heroCard } from './src/hero-art.mjs';
+import { productCards } from './src/data/products.mjs';
 
 const SITE = 'https://arzware.net';
 const SRC = 'src';
@@ -93,7 +95,8 @@ const sitemap = [];
 function emit(url, meta, body, pageJsonld = []) {
   const canonical = `${SITE}${url === '/404.html' ? '/' : url}`;
   const noindex = meta.noindex || url === '/404.html';
-  const expand = (t) => t.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => expand(partial(n)));
+  const expand = (t) => t.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => expand(partial(n)))
+    .replace(/\{\{products:(home|page)\}\}/g, (_, mode) => productCards(mode));
   const header = partial('header').replace(/\{\{cur:(\w+)\}\}/g, (_, k) => (k === meta.nav ? ' aria-current="page"' : ''));
   const crumbs = [];
   if (url === '/') {
@@ -101,7 +104,7 @@ function emit(url, meta, body, pageJsonld = []) {
   } else if (url !== '/404.html') {
     const parts = url.split('/').filter(Boolean);
     const items = [{ name: 'Home', item: `${SITE}/` }];
-    if (parts[0] === 'services' && parts.length > 1) items.push({ name: 'Services', item: `${SITE}/services/` });
+    if (parts[0] === 'services' && parts.length > 1) items.push({ name: 'Products and services', item: `${SITE}/services/` });
     items.push({ name: meta.crumb || meta.title.split(' · ')[0].split(':')[0], item: canonical });
     crumbs.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) });
   }

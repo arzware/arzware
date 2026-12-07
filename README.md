@@ -24,6 +24,15 @@ Good technology should make a business more like itself: quicker where it was sl
 
 <img src=".github/profile/divider.svg" alt="" width="100%">
 
+## Our products
+
+| Product | In one line |
+|---|---|
+| [POS](https://arzware.net/services/#pos) | Orders, payments and stock in one place, with the day's sales ready when you close. |
+| [Accounting system](https://arzware.net/services/#accounting) | Invoices, expenses and your books in one system, with reports you can read. |
+| [School management system](https://arzware.net/services/#school-management) | Students, classes, attendance and fees, run from one system. |
+| [Cyber security tools](https://arzware.net/services/#cyber-security) | Tools that check your systems for weak spots, before someone else finds them. |
+
 ## What we do
 
 | Service | In one line |
@@ -38,7 +47,7 @@ Good technology should make a business more like itself: quicker where it was sl
 | [Monthly care plans](https://arzware.net/services/care-plans/) | Someone looking after your digital setup every month. |
 | [Apps and custom software](https://arzware.net/services/apps-custom-software/) | When off-the-shelf tools aren't enough. |
 
-→ **[All services on arzware.net](https://arzware.net/services/)**
+→ **[All products and services on arzware.net](https://arzware.net/services/)**
 
 ## How we work
 
@@ -47,7 +56,7 @@ Good technology should make a business more like itself: quicker where it was sl
 3. **Built to fit.** Websites, WhatsApp assistants, CRM and AI, set up around how your team already works.
 4. **Connected to experts.** For anything outside our work, we introduce a partner we trust, and tell you who they are.
 
-→ **[Read the full approach](https://arzware.net/approach/)**
+→ **[Read how we work](https://arzware.net/about/#steps)**
 
 ## How we use AI
 
