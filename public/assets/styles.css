@@ -834,6 +834,16 @@ html.azl-on{overflow:hidden}
   .hero-center .wrap { min-height: 0; padding-block: var(--s-7) var(--s-6); gap: var(--s-4); }
   .hero-center h1.slogan .turn.small { font-size: .46em; }
 }
+/* Responsive (hamburger-nav widths): the hero reads from the left edge, like the rest of the page. Desktop stays centred. */
+@media (max-width: 960px) {
+  .hero-center .wrap { align-items: flex-start; text-align: start; }
+  .hero-center .hero-eyebrow::after { display: none; }
+  .hero-center h1.slogan .turn.small { margin-inline: 0; }
+  .hero-center .actions { justify-content: flex-start; }
+  .hero-center .hero-note { margin-inline: 0; }
+}
+/* Stacked full-width buttons: span the same column as the text instead of stopping short of the right edge. */
+@media (max-width: 480px) { .hero-center .actions { align-self: stretch; } }
 
 /* ---- Thesis: on phones, the turn in the argument gets a saffron rule; everything a little tighter ---- */
 @media (max-width: 700px) {
