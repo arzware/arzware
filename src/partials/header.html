@@ -5,13 +5,15 @@
       <a href="/services/"{{cur:services}}>Products &amp; services</a>
       <a href="/industries/"{{cur:industries}}>Industries</a>
       <a href="/about/"{{cur:about}}>About</a>
-      <a href="/insights/"{{cur:insights}}>Insights</a>
+      <a class="lang-link" href="{{langlink}}" lang="ar" hreflang="ar">العربية</a>
       <a class="btn btn-primary nav-cta" href="/contact/"{{cur:contact}}>Contact us</a>
       <a class="btn btn-secondary nav-wa" href="{{wa}}" rel="noopener">WhatsApp us</a>
     </nav>
     <div class="head-actions">
+      <div class="lang-switch" data-on="en" dir="ltr"><span aria-hidden="true">EN</span><a href="{{langlink}}" lang="ar" hreflang="ar" title="العربية">ع<span class="sr-only"> العربية</span></a></div>{{langnote}}
       <a class="btn btn-secondary" href="{{wa}}" rel="noopener">WhatsApp</a>
       <a class="btn btn-primary" href="/contact/"{{cur:contact}}>Contact us</a>
+      <a class="wa-btn" href="{{wa}}" rel="noopener" aria-label="WhatsApp us">{{waicon}}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>

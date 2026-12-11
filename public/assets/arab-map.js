@@ -19,11 +19,12 @@
 
   // The part of the map that must stay in frame: Atlantic coast of Morocco to Oman, Syria to Somalia.
   var ROI = [[-17.5, 35], [-17.5, 20], [-14, 13], [0, 39.5], [12, 40.5], [36, 40], [44, 39], [60.5, 25], [52, 11], [47, 5], [36, 11]];
-  var HOME = { name: 'Beirut', lon: 35.5, lat: 33.89 };
+  var AR = document.documentElement.lang === 'ar';   // Arabic page: Arabic city names
+  var HOME = { name: AR ? 'بيروت' : 'Beirut', lon: 35.5, lat: 33.89 };
   var CITIES = [
-    { name: 'Jeddah', lon: 39.19, lat: 21.49, side: 'left' },
-    { name: 'Riyadh', lon: 46.68, lat: 24.71, side: 'below' },
-    { name: 'Dubai', lon: 55.27, lat: 25.2, side: 'right' }
+    { name: AR ? 'جدة' : 'Jeddah', lon: 39.19, lat: 21.49, side: 'left' },
+    { name: AR ? 'الرياض' : 'Riyadh', lon: 46.68, lat: 24.71, side: 'below' },
+    { name: AR ? 'دبي' : 'Dubai', lon: 55.27, lat: 25.2, side: 'right' }
   ];
 
   var heights = null; // Float32Array of metres, NX x NY, row 0 = north
@@ -266,8 +267,8 @@
   var SIDES = { left: ['left', 'below', 'above', 'right'], right: ['right', 'above', 'below', 'left'], below: ['below', 'above', 'right', 'left'], home: ['home', 'above', 'right', 'below'] };
   function label(text, p, where) {
     var strong = where === 'home', s = dpr, fs = (W / s < 560 ? 11.5 : 12.5) + (strong ? 1 : 0);
-    ctx.font = (strong ? '600 ' : '500 ') + (fs * s) + 'px "DM Sans", system-ui, sans-serif';
-    ctx.textBaseline = 'middle';
+    ctx.font = (strong ? '600 ' : '500 ') + (fs * s) + 'px "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif';
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     var w = ctx.measureText(text).width, h = fs * s, best = null;
     SIDES[where].some(function (side) {
       var x = p[0], y = p[1];

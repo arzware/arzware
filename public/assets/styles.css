@@ -367,7 +367,8 @@ form.f { display: grid; gap: var(--s-4); }
 
 /* Footer */
 .site-footer { background: var(--paper-warm); border-block-start: 1px solid var(--line); padding-block: var(--s-8) var(--s-6); font-size: .975rem; margin-block-start: var(--section); }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr)); gap: var(--s-6); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.footer-grid bdi { white-space: nowrap; }
 .footer-grid h2 { font-size: .975rem; font-weight: 600; margin-block-end: var(--s-3); letter-spacing: 0; }
 .footer-grid ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .footer-grid a { color: var(--ink-2); text-decoration: none; }
@@ -770,8 +771,8 @@ a.post:hover { color: var(--ink); }
 .cyc-line { display: block; perspective: 700px; } /* the moving word gets its own line, so nothing below it jumps */
 .cycle { display: inline-block; position: relative; color: var(--coral-deep); }
 .cycle { transform-origin: 50% 55% -.35em; backface-visibility: hidden; }
-.cycle.cyc-out { transform: rotateX(90deg); opacity: 0; transition: transform .28s cubic-bezier(.55, 0, .9, .5), opacity .28s ease-in; }
-.cycle.cyc-in { animation: cycIn .55s cubic-bezier(.2, .7, .3, 1) both; }
+.cycle.cyc-out { transform: rotateX(90deg); opacity: 0; transition: transform .15s cubic-bezier(.55, 0, .9, .5), opacity .15s ease-in; }
+.cycle.cyc-in { animation: cycIn .35s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes cycIn { 0% { transform: rotateX(-90deg); opacity: 0; } 60% { transform: rotateX(14deg); opacity: 1; } 100% { transform: rotateX(0); opacity: 1; } }
 .cycle::after { content: ""; position: absolute; inset-inline: 0; bottom: .02em; height: .08em; border-radius: 4px; background: var(--saffron); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
 .cycle::after { transform: scaleX(1); }
@@ -801,8 +802,8 @@ a.post:hover { color: var(--ink); }
 html:not(.js) .azl{animation:azl-out calc(var(--azl-speed,1)*300ms) cubic-bezier(.4,0,.2,1) calc(var(--azl-speed,1)*1200ms) both}
 html:not(.js) .azl-logo{animation:azl-lift calc(var(--azl-speed,1)*260ms) cubic-bezier(.4,0,.6,1) calc(var(--azl-speed,1)*1170ms) both}
 /* With JavaScript: loader.js adds .azl-done once the intro has played AND the page has fully loaded. */
-.azl.azl-done{animation:azl-out calc(var(--azl-speed,1)*300ms) cubic-bezier(.4,0,.2,1) both}
-.azl.azl-done .azl-logo{animation:azl-lift calc(var(--azl-speed,1)*260ms) cubic-bezier(.4,0,.6,1) both}
+.azl.azl-done{animation:azl-out calc(var(--azl-speed,1)*200ms) cubic-bezier(.4,0,.2,1) both}
+.azl.azl-done .azl-logo{animation:azl-lift calc(var(--azl-speed,1)*180ms) cubic-bezier(.4,0,.6,1) both}
 html.azl-on{overflow:hidden}
 .azl-l{animation:azl-rise calc(var(--azl-speed,1)*360ms) cubic-bezier(.2,.8,.2,1) both}
 .azl.azl-leave{animation:azl-leave calc(var(--azl-speed,1)*180ms) ease-out both}
@@ -956,3 +957,90 @@ a.product:hover { color: var(--ink); }
   .products .tk b { font-size: 1.25rem; }
   .products .tk-d { font-size: 1rem; line-height: 1.5; }
 }
+
+/* Home: "Our products" band, one chip per product (icon tile + name) */
+.pchips { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px;
+  --tint: var(--sun-soft); --tone: var(--saffron-deep); --edge: rgba(255, 178, 63, .55); }
+.pchip { display: inline-flex; align-items: center; gap: 10px; padding-block: 6px; padding-inline: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 500; text-decoration: none; transition: border-color .3s; }
+.pchip:hover { border-color: var(--edge); color: var(--ink); text-decoration: none; }
+.pchip .tk-ic { width: 34px; height: 34px; border-radius: 999px; margin: 0; }
+.pchip .tk-ic svg { width: 18px; height: 18px; }
+.pchip:hover .tk-ic { transform: rotate(-8deg) scale(1.06); }
+
+/* Phones and tablets: a WhatsApp icon next to the menu button */
+.wa-btn { display: none; }
+@media (max-width: 960px) {
+  .wa-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: #128c7e; text-decoration: none; }
+  .wa-btn svg { width: 22px; height: 22px; }
+}
+
+/* Home: the map section and Digital First Aid share the dark background, so one gap between them instead of two */
+.homework + .dfa { padding-block-start: 0; }
+
+/* Arabic pages (right to left). IBM Plex Sans Arabic, SIL Open Font License 1.1 (fonts/OFL-IBMPlexSansArabic.txt).
+   The unicode-range means only Arabic text downloads it. */
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/ibm-plex-sans-arabic-700.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+html[lang="ar"] body, html[lang="ar"] body * { letter-spacing: 0 !important; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; }
+html[lang="ar"] .hero h1.slogan { line-height: 1.3; }
+html[lang="ar"] .hero h1.slogan .cycle { line-height: 1.3; }
+/* Arabic letters reach below the line (the dots of ي, the tails of ح and م): keep the underline clear of them */
+html[lang="ar"] .hero h1.slogan .cycle::after { bottom: -.32em; }
+html[lang="ar"] .hero h1.slogan .cyc-line { margin-block-end: .6em; }
+[dir="rtl"] .link-arrow:not(.down)::after { content: "←"; }
+/* The language link draws "العربية" in the system font, so English pages never download the Arabic web font */
+.lang-link:lang(ar) { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+
+/* Language switch: a two-position slider (EN | ع) beside WhatsApp and Contact us. It always runs left to right: the thumb
+   sits left on English pages, right on Arabic. The current language is a label; the other one is the link, and the link
+   covers the whole pill, so a tap anywhere switches. site.js slides the thumb across before the page changes. */
+.lang-switch { position: relative; flex: none; display: inline-grid; grid-template-columns: 1fr 1fr; height: 42px; padding: 3px; border-radius: 999px; background: rgba(15, 36, 39, .06); font: 600 .875rem/1 var(--font); transition: background .2s; }
+.lang-switch:hover { background: rgba(15, 36, 39, .11); }
+.lang-switch::before { content: ""; position: absolute; inset-block: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(15, 36, 39, .16), 0 2px 8px rgba(15, 36, 39, .08); transition: transform .26s var(--ease); }
+.lang-switch > * { z-index: 1; display: grid; place-items: center; min-width: 34px; padding-inline: 6px; color: var(--ink-3); text-decoration: none; transition: color .26s; }
+.lang-switch > a { z-index: 2; -webkit-tap-highlight-color: transparent; }
+.lang-switch > a::after { content: ""; position: absolute; inset: 0; border-radius: 999px; }
+.lang-switch > a:focus-visible { outline: none; }
+.lang-switch > a:focus-visible::after { outline: 2px solid var(--violet-deep); outline-offset: 2px; }
+.lang-switch:hover > * { color: var(--ink-2); }
+.lang-switch > :last-child { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; font-size: 1.0625rem; font-weight: 700; }
+.lang-switch[data-on="ar"]:not(.is-switching)::before, .lang-switch[data-on="en"].is-switching::before { transform: translateX(100%); }
+.lang-switch[data-on="en"]:not(.is-switching) > :first-child, .lang-switch[data-on="ar"].is-switching > :first-child,
+.lang-switch[data-on="ar"]:not(.is-switching) > :last-child, .lang-switch[data-on="en"].is-switching > :last-child { color: var(--ink); }
+/* The switch replaces the text link in the nav (kept only as the fallback for the narrowest phones, below) */
+.nav .lang-link { display: none; }
+/* Between the menu breakpoint and 1100px, tighten the header a little so the nav stays on one line beside the switch */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .site-header .wrap, .site-header .nav { gap: 20px; }
+  .head-actions .btn { padding-inline: 14px; }
+}
+@media (max-width: 960px) {
+  .site-header .wrap { gap: 12px; }
+  .head-actions { gap: 6px; }
+  .lang-switch { height: 44px; }
+  .lang-switch > * { min-width: 26px; padding-inline: 4px; }
+  /* Phones: the header logo scales down a little so the switch, WhatsApp and the menu button fit beside it */
+  .site-header .brand .brand-mark { height: clamp(30px, calc((100vw - 218px) * .2126), 44px); }
+  .site-header .brand .brand-word { height: clamp(12.5px, calc((100vw - 218px) * .087), 18px); }
+}
+/* The narrowest phones have no room for the switch in the bar: the language link shows in the menu instead */
+@media (max-width: 359px) {
+  .head-actions .lang-switch { display: none; }
+  .site-header.open .nav .lang-link { display: block; }
+}
+
+/* "Not in this language yet": opens from the language switch on a page with no version in the other language yet.
+   site.js places it under the switch; without JavaScript it still shows (through #lang-note) in the top corner. */
+.lang-note { display: none; position: fixed; z-index: 60; top: 84px; right: 16px; width: max-content; max-width: min(300px, calc(100vw - 24px)); padding: 14px 18px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; box-shadow: 0 12px 32px rgba(15, 36, 39, .14); color: var(--ink); font-size: .9375rem; line-height: 1.5; }
+html[dir="rtl"] .lang-note { right: auto; left: 16px; }
+/* Every line lines up on the note's own side, including the line in the other language */
+.lang-note[dir="rtl"] { text-align: right; }
+.lang-note[dir="ltr"] { text-align: left; }
+.lang-note.is-open, .lang-note:target { display: block; }
+.lang-note:focus { outline: none; }
+.lang-note p { margin: 0; }
+.lang-note .lang-note-sub { margin-block: 2px 10px; color: var(--ink-3); font-size: .8125rem; }
+.lang-note::before { content: ""; position: absolute; top: -7px; left: var(--caret, 50%); width: 12px; height: 12px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: #fff; transform: translateX(-50%) rotate(45deg); }
+/* On English pages the Arabic note uses the system font, so English pages still never download the Arabic web font */
+html[lang="en"] .lang-note:lang(ar) { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }

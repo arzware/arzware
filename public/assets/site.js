@@ -4,6 +4,8 @@
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
+  var AR = root.lang === 'ar';
+  var T_OPEN = AR ? 'فتح القائمة' : 'Open menu', T_CLOSE = AR ? 'إغلاق القائمة' : 'Close menu';
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Year in footer */
@@ -19,18 +21,75 @@
     if (!header || !menuBtn) return;
     header.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Open menu');
+    menuBtn.setAttribute('aria-label', T_OPEN);
   }
   if (menuBtn && header) {
     menuBtn.addEventListener('click', function () {
       var open = header.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.setAttribute('aria-label', open ? T_CLOSE : T_OPEN);
       // Move keyboard focus into the menu that just opened (the button sits after the nav in the page).
       if (open) { var first = document.querySelector('#site-nav a'); if (first) first.focus(); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
     window.addEventListener('resize', function () { if (window.innerWidth > 960) closeMenu(); });
+  }
+
+  /* Language switch. When this page exists in the other language, slide the thumb across, then open it (at once with
+     reduced motion). When it does not yet, the switch (and the menu link on the narrowest phones) opens a short note
+     here instead of leaving the page; the note links to the other language's home page. */
+  var langSwitch = document.querySelector('.lang-switch');
+  var langLink = langSwitch && langSwitch.querySelector('a');
+  var langNote = document.getElementById('lang-note');
+  if (langLink && langNote) {
+    var noteOpeners = [langLink, document.querySelector('.nav .lang-link')].filter(Boolean);
+    var noteAnchor = function () { return langSwitch.offsetParent ? langSwitch : menuBtn; };   // the switch is hidden below 360px
+    var closeNote = function () {
+      langNote.classList.remove('is-open');
+      noteOpeners.forEach(function (el) { el.setAttribute('aria-expanded', 'false'); });
+    };
+    var openNote = function () {
+      closeMenu();
+      langNote.classList.add('is-open');
+      var r = noteAnchor().getBoundingClientRect(), mid = r.left + r.width / 2;
+      var w = langNote.offsetWidth, vw = document.documentElement.clientWidth;
+      var left = Math.min(Math.max(12, mid - w / 2), vw - 12 - w);
+      langNote.style.top = (header.getBoundingClientRect().bottom + 10) + 'px';
+      langNote.style.left = left + 'px';
+      langNote.style.right = 'auto';
+      langNote.style.setProperty('--caret', (mid - left) + 'px');
+      noteOpeners.forEach(function (el) { el.setAttribute('aria-expanded', 'true'); });
+      langNote.focus({ preventScroll: true });
+    };
+    noteOpeners.forEach(function (el) {
+      el.setAttribute('aria-controls', 'lang-note');
+      el.setAttribute('aria-expanded', 'false');
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (langNote.classList.contains('is-open')) closeNote(); else openNote();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!langNote.classList.contains('is-open') || langNote.contains(e.target)) return;
+      if (noteOpeners.some(function (el) { return el.contains(e.target); })) return;
+      closeNote();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !langNote.classList.contains('is-open')) return;
+      closeNote();
+      var a = noteAnchor();
+      (a === langSwitch ? langLink : a).focus();
+    });
+    window.addEventListener('resize', closeNote);
+  } else if (langLink) {
+    langLink.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduceMQ.matches) return;
+      e.preventDefault();
+      langSwitch.classList.add('is-switching');
+      setTimeout(function () { window.location.href = langLink.href; }, 240);
+    });
+    // Coming back with the browser's Back button can restore this page as it was left: put the thumb back.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) langSwitch.classList.remove('is-switching'); });
   }
 
   /* Reveal once on scroll (staggered 60ms) */
@@ -217,8 +276,8 @@
         ci = (ci + 1) % list.length;
         cyc.textContent = list[ci];
         cyc.classList.remove('cyc-out'); void cyc.offsetWidth; cyc.classList.add('cyc-in');
-      }, 280);
-    }, 1800);
+      }, 150);
+    }, 2600);
   }
 
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', function () { drawAll(); tick(); });
