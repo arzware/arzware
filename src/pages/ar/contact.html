@@ -1,0 +1,46 @@
+<!--meta {"title": "تواصل معنا · احجز مكالمة مجانية مع Arzware", "description": "احجز مكالمة مجانية، أو راسل Arzware على واتساب ‎+961 81 901 378، أو عبر البريد support@arzware.net. الحمرا، بيروت. الاجتماعات بموعد مسبق.", "nav": "contact", "crumb": "تواصل معنا", "lang": "ar", "dir": "rtl", "updated": "2026-12-22"} -->
+<section class="section contact-top">
+  <div class="wrap split contact-split">
+    <div class="stack">
+      <p class="label">تواصل معنا</p>
+      <h1>أخبرنا قليلاً عن عملك.</h1>
+    </div>
+    <form class="f" novalidate>
+      <div class="row2">
+        <label class="fl"><input name="name" autocomplete="name" maxlength="120" placeholder=" " required><span>الاسم</span></label>
+        <label class="fl"><input name="reach" maxlength="200" placeholder=" " required><span>الهاتف أو البريد الإلكتروني</span></label>
+      </div>
+      <div class="row2">
+        <label class="fl"><input name="business" autocomplete="organization" maxlength="200" placeholder=" "><span>اسم العمل أو موقعه (اختياري)</span></label>
+        <label class="fl"><select name="country"><option value="" aria-label="اختر البلد"></option><option>لبنان</option><option>الإمارات</option><option>السعودية</option><option>دولة خليجية أخرى</option><option>بلد آخر</option></select><span>البلد (اختياري)</span></label>
+      </div>
+      <label class="fl"><textarea name="message" maxlength="5000" placeholder="ما الذي تودّ إصلاحه أو تجهيزه؟" required></textarea><span>رسالتك</span></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" role="alert" hidden></p>
+      <p class="ok" role="status" hidden>شكراً لك. وصلتنا رسالتك، وسنرد على الهاتف أو البريد الذي كتبته.</p>
+      <div class="actions"><button class="btn btn-primary" type="submit">أرسل الرسالة</button><button class="btn btn-secondary" type="submit" value="whatsapp">أرسلها عبر واتساب</button></div>
+    </form>
+    <div class="wont here">
+      <div class="here-text">
+        <p class="label">أين نحن</p>
+        <p>الحمرا، بيروت، لبنان. الاجتماعات بموعد مسبق.</p>
+      </div>
+      <svg class="here-map" viewBox="-14 -6 252 314" role="img" aria-label="خريطة لبنان وعليها علامة عند بيروت">
+        {{> lebanon-map}}
+        <text x="103" y="50.5" text-anchor="end">طرابلس</text><text class="home" x="43" y="151" text-anchor="end">بيروت</text><text x="32" y="212.5" text-anchor="end">صيدا</text><text class="on-land" x="162" y="130" text-anchor="end">بعلبك</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap stack">
+    <h2>أو تواصل معنا بطريقة أخرى.</h2>
+    <div class="doors">
+      <a class="door primary" href="https://cal.com/arzware" rel="noopener"><span class="label">احجز مكالمة مجانية</span><span class="v"><bdi dir="ltr">cal.com/arzware</bdi></span><p>الأنسب لأول محادثة. اختر الوقت الذي يناسبك.</p></a>
+      <a class="door" href="{{wa}}" rel="noopener"><span class="label">واتساب</span><span class="v"><bdi dir="ltr">+961 81 901 378</bdi></span><p>الأنسب لسؤال سريع، أو إن كنت تفضّل المراسلة.</p></a>
+      <a class="door" href="mailto:support@arzware.net"><span class="label">البريد الإلكتروني</span><span class="v"><bdi dir="ltr">support@<wbr>arzware.net</bdi></span><p>الأنسب لإرسال المستندات أو شرح مفصّل.</p></a>
+      <a class="door" href="/digital-first-aid/"><span class="label">للمجتمع</span><span class="v">الإسعافات الأولية الرقمية</span><p>للمشاريع الإنسانية والمجتمعية التي تحتاج إلى مساعدة.</p></a>
+    </div>
+  </div>
+</section>

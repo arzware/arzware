@@ -2,6 +2,11 @@
 // Voice: plain, specific, no hype and no begging. No prices or timings until the founders set them,
 // no compliance claims on a provider's behalf, nothing promised that isn't written into a scope.
 
+// ARCHIVE SWITCH. Only the services listed here have their own page. The others keep their text below, but get no
+// page: they show as plain cards on /services/, every link to them goes to that card, and their old address
+// redirects there. To bring a page back in both languages, add its slug, for example ['pos-setup', 'websites'].
+export const LIVE_PAGES = [];
+
 export const PRICE_ANSWER = "We quote a fixed price after the first call, once the scope is clear. The quote lists what's included, what isn't, and any third-party costs, such as software subscriptions you pay to the provider directly.";
 
 const ZATCA = "In Saudi Arabia, ZATCA's current e-invoicing wave covers businesses with VAT-taxable revenue above SAR 187,500 in any year from 2022 to 2025. They must connect to the Fatoora platform by 1 February 2027. Your accountant should confirm whether it applies to you.";

@@ -1,53 +1,46 @@
-<!--meta {"title": "Contact Arzware · Book a free business call", "description": "Book a free call, message Arzware on WhatsApp on +961 81 901 378, or email support@arzware.net. Hamra, Beirut. Meetings by appointment.", "nav": "contact", "crumb": "Contact"} -->
-<section class="page-hero" data-hero="cream" data-art="chat" data-tint="saffron">
-  <div class="wrap">
-    <p class="label">Contact</p>
-    <h1>Let's talk about your business.</h1>
-    <p class="lead">Pick whichever is easiest. The first call is free and covers your business, the problem, and whether we're the right fit.</p>
+<!--meta {"title": "Contact Arzware · Book a free business call", "description": "Book a free call, message Arzware on WhatsApp on +961 81 901 378, or email support@arzware.net. Hamra, Beirut. Meetings by appointment.", "nav": "contact", "crumb": "Contact", "updated": "2026-12-22"} -->
+<section class="section contact-top">
+  <div class="wrap split contact-split">
+    <div class="stack">
+      <p class="label">Contact</p>
+      <h1>Tell us a little about your business.</h1>
+    </div>
+    <form class="f" novalidate>
+      <div class="row2">
+        <label class="fl"><input name="name" autocomplete="name" maxlength="120" placeholder=" " required><span>Your name</span></label>
+        <label class="fl"><input name="reach" maxlength="200" placeholder=" " required><span>Phone or email</span></label>
+      </div>
+      <div class="row2">
+        <label class="fl"><input name="business" autocomplete="organization" maxlength="200" placeholder=" "><span>Business or website (optional)</span></label>
+        <label class="fl"><select name="country"><option value="" aria-label="Choose one"></option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Another Gulf country</option><option>Somewhere else</option></select><span>Country (optional)</span></label>
+      </div>
+      <label class="fl"><textarea name="message" maxlength="5000" placeholder="What would you like to fix or set up?" required></textarea><span>Your message</span></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" role="alert" hidden></p>
+      <p class="ok" role="status" hidden>Thank you. Your message has reached us, and we'll reply to the phone or email you gave.</p>
+      <div class="actions"><button class="btn btn-primary" type="submit">Send message</button><button class="btn btn-secondary" type="submit" value="whatsapp">Send on WhatsApp instead</button></div>
+    </form>
+    <div class="wont here">
+      <div class="here-text">
+        <p class="label">Where we are</p>
+        <p>Hamra, Beirut, Lebanon. Meetings by appointment.</p>
+      </div>
+      <svg class="here-map" viewBox="-14 -6 252 314" role="img" aria-label="Map of Lebanon with a pin on Beirut">
+        {{> lebanon-map}}
+        <text x="103" y="50.5" text-anchor="end">Tripoli</text><text class="home" x="43" y="151" text-anchor="end">Beirut</text><text x="32" y="212.5" text-anchor="end">Saida</text><text class="on-land" x="162" y="130" text-anchor="end">Baalbek</text>
+      </svg>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
+  <div class="wrap stack">
+    <h2>Or reach us another way.</h2>
     <div class="doors">
       <a class="door primary" href="https://cal.com/arzware" rel="noopener"><span class="label">Book a free call</span><span class="v">cal.com/arzware</span><p>Best for a first conversation. Pick a time that suits you.</p></a>
       <a class="door" href="{{wa}}" rel="noopener"><span class="label">WhatsApp</span><span class="v"><bdi dir="ltr">+961 81 901 378</bdi></span><p>Best for a quick question, or if you prefer to chat.</p></a>
-      <a class="door" href="mailto:support@arzware.net"><span class="label">Email</span><span class="v">support@arzware.net</span><p>Best for sending documents or a longer brief.</p></a>
+      <a class="door" href="mailto:support@arzware.net"><span class="label">Email</span><span class="v">support@<wbr>arzware.net</span><p>Best for sending documents or a longer brief.</p></a>
       <a class="door" href="/digital-first-aid/"><span class="label">Community</span><span class="v">Digital First Aid</span><p>For humanitarian and community projects that need a hand.</p></a>
     </div>
-  </div>
-</section>
-
-<section class="section tight">
-  <div class="wrap split">
-    <div class="stack">
-      <p class="label">Or write to us here</p>
-      <h2>Tell us a little about your business.</h2>
-      <p class="muted">We use what you write only to reply to you. Nothing is stored on this website: the form opens WhatsApp or your email app with your message ready to send.</p>
-      <div class="wont">
-        <p class="label">Where we are</p>
-        <p>Hamra, Beirut, Lebanon. Meetings by appointment.</p>
-        <p class="muted">We work with businesses in Lebanon, the UAE and Saudi Arabia, mostly over video calls and WhatsApp.</p>
-      </div>
-    </div>
-    <form class="f" novalidate>
-      <div class="row2">
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Business name or website <span class="hint">Optional. Helps us prepare before we reply.</span><input name="business" autocomplete="organization"></label>
-      </div>
-      <div class="row2">
-        <label>Country
-          <select name="country"><option value="">Choose one</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Another Gulf country</option><option>Somewhere else</option></select>
-        </label>
-        <label>Phone or email <span class="hint">Optional. Add a good time to call and your time zone if you like.</span><input name="reach"></label>
-      </div>
-      <label>Your message <span class="hint">What would you like to fix or set up? A few lines is enough.</span><textarea name="message" required></textarea></label>
-      <label>Send it by
-        <select name="via"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select>
-      </label>
-      <p class="err" role="alert" hidden></p>
-      <p class="ok" role="status" hidden>Your message is ready in WhatsApp or your email app. Press send there and it reaches us.</p>
-      <div><button class="btn btn-primary" type="submit">Prepare my message <span class="arr" aria-hidden="true">→</span></button></div>
-    </form>
   </div>
 </section>

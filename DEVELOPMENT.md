@@ -37,15 +37,44 @@ Security headers and caching live in `public/_headers`. The build keeps the Cont
 | Header (with announcement bar), footer, closing CTA, logo | `src/partials/` |
 | Pages | `src/pages/` (`about.html` becomes `/about/`; About also holds the approach: `#steps`, `#report`, `#ai`, `#build-or-connect`, `#principles`) |
 | Products (Home and the Products and services page) | `src/data/products.mjs`, placed with `{{products:home}}` / `{{products:page}}` |
-| The 9 service pages | `src/data/services.mjs` (copy) + `src/service-template.mjs` (layout); the list lives on `/services/` (Products and services) |
+| The 9 services | The list on `/services/` comes from `src/data/service-cards.mjs` (order, one line each in English and Arabic, icon). Their own pages are archived: `LIVE_PAGES` in `src/data/services.mjs` says which ones are published (none since 22 Dec 2026). Copy in `src/data/services.mjs`, layout in `src/service-template.mjs` |
 | Design system | `public/assets/styles.css` |
-| Motion (WebGL ribbons and pillar art, rotating word), menu, tabs, contact form | `public/assets/site.js` |
+| Motion (WebGL ribbons and pillar art, rotating word), menu, tabs, contact form (page side) | `public/assets/site.js` |
+| Contact form email (server side) | `worker/index.mjs`, bindings in `wrangler.jsonc` |
 | 3D map of the Arab world (Home, "Who you work with") | `public/assets/arab-map.js` (raw WebGL, no libraries); assets in `public/assets/map/`, rebuilt with `tools/map/build-map-assets.py` (see its header for the public-domain sources) |
+| Arabic pages | `src/pages/ar/` (same file names as the English pages); service pages in `src/data/services-ar.mjs`. Change both languages together. |
+| Sitemap dates | `"updated": "YYYY-MM-DD"` in each page's meta; `UPDATED` in `src/service-template.mjs` for service pages |
 | Redirects (`/approach/` now lives in `/about/`) | `public/_redirects` (Cloudflare), plus `public/approach/index.html` as a fallback for other hosts and `npm run dev` |
 | Social share image and app icons | `public/og-image.png`, `public/icon-*.png`, `public/apple-touch-icon.png` |
-| Logo (header and footer: mark + wordmark; intro loader: one transparent layer per colour) | `public/brand/arzware-mark.png`, `arzware-wordmark.png`, `loader-*.png`; markup in `src/partials/logo.html` and `loader.html` |
+| Logo (header and footer: mark + wordmark; intro loader: one transparent layer per colour) | `public/brand/arzware-mark.webp`, `arzware-wordmark.webp`, `loader-*.webp`; markup in `src/partials/logo.html` and `loader.html` |
 
 Placeholders available in any page or partial: `{{wa}}` (WhatsApp link with prefilled message), `{{waicon}}`, `{{logo}}`, `{{> partial-name}}`, `{{products:home}}`, `{{products:page}}`. The build fails if a placeholder is left unreplaced.
+
+## Contact form
+
+The form posts to `/api/contact`. `worker/index.mjs` checks it and sends one email to `team@arzware.net` through
+Cloudflare Email Service; Reply answers the customer if they left an email address. Nothing is stored. If sending
+fails, the page says so and offers WhatsApp and email with the message already filled in.
+
+It needs Cloudflare **Workers** (not Pages), `arzware.net` onboarded under Compute > Email Service > Email Sending,
+and `team@arzware.net` added and verified under Email Routing > Destination Addresses. Do not enable Email Routing
+itself: it would replace the Google Workspace mail records.
+
+`npm run dev` can't send, so locally the form always shows its fallback. To test the server side, run
+`npx wrangler dev` after a build: it writes the email to a local file instead of sending it.
+
+## Motion
+
+- **Backgrounds** (`site.js`, "Moving backgrounds"): anything that varies only left to right belongs in the vertex
+  shader, not the pixel shader. `pacer()` keeps frames evenly spaced on any screen (60 to 240 Hz) and lowers the
+  picture quality, then stops, on machines that can't keep up. Never cap frames with "at least N ms since the last one".
+- **Home speed:** `time * 1.5` in `site.js` (0.7 is calm, 2 is wild), the opening `surge`, and the headline word every 1.9 s.
+- **"We research first. Then we build."** drawing: `src/data/thesis-scene.mjs` (finished picture, both languages), motion in `styles.css` (`.scene-t`). **Highlighter:** `<mark class="sweep">`, used once on purpose.
+- **Page changes** (`styles.css`, "Going from page to page"): the browser's own page transitions. The header must keep
+  the same height on every page. The logo loader appears only when a page takes longer than 0.45 s.
+- **Scrolling** (`site.js`): mouse-wheel steps and links within a page glide. Touchpads, phones and keys stay native.
+- **Easing:** `--glide` for things that enter, `--ease` for hovers. Animate only `transform` and `opacity`.
+- Everything is off when the visitor's system asks for reduced motion.
 
 ## Phones: keep pages short
 

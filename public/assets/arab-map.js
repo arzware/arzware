@@ -168,7 +168,7 @@
   }
 
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     var w = box.clientWidth, h = box.clientHeight;
     W = Math.max(1, Math.round(w * dpr)); H = Math.max(1, Math.round(h * dpr));
     glc.width = W; glc.height = H; fx.width = W; fx.height = H;
@@ -177,10 +177,11 @@
 
   var LIGHT = (function () { var l = [-0.55, 0.72, -0.42], n = Math.hypot(l[0], l[1], l[2]); return [l[0] / n, l[1] / n, l[2] / n]; })();
   var mvp = null, px = 0, py = 0, tx = 0, ty = 0;
-  function render(t) {
+  function render(t, dt) {
     var still = reduceMQ.matches;
     // ease the pointer tilt
-    px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    var k = 1 - Math.pow(0.94, (dt || 33) / 33);   // same speed whatever the frame rate
+    px += (tx - px) * k; py += (ty - py) * k;
     var yaw = YAW + (still ? 0 : Math.sin(t * 0.11) * 2.2 * RAD) + px * 2.5 * RAD;
     var pitch = PITCH + (still ? 0 : Math.sin(t * 0.083) * 1.2 * RAD) + py * 1.5 * RAD;
     mvp = camera(cam.dist, cam.target, yaw, pitch);
@@ -297,10 +298,12 @@
   }
 
   var visible = false, raf = 0, t0 = performance.now(), last = 0;
+  // Even frame pacing, shared with site.js. A machine that can't keep up draws the map at a lower resolution.
+  var maxDpr = 2, due = window.arzPacer ? window.arzPacer(function () { if (maxDpr > 1) { maxDpr = 1; size(); } }) : function (now) { return now - last > 15; };
   function loop(now) {
     raf = 0;
     if (!ready || !visible || document.hidden) return;
-    if (now - last > 32) { last = now; render((now - t0) / 1000); }
+    if (due(now)) { var dt = Math.min(now - last, 100); last = now; render((now - t0) / 1000, dt); }
     if (!reduceMQ.matches || Math.abs(tx - px) + Math.abs(ty - py) > 0.002) raf = requestAnimationFrame(loop);
   }
   function kick() { if (!raf && ready && visible && !document.hidden) raf = requestAnimationFrame(loop); }

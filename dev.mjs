@@ -47,12 +47,19 @@ createServer((req, res) => {
     res.write('\n'); clients.add(res); req.on('close', () => clients.delete(res));
     return;
   }
+  // The contact form only sends on Cloudflare (worker/index.mjs). Here it answers "not sent", so the page shows its fallback.
+  if (url === '/api/contact') { res.writeHead(503, { 'Content-Type': 'application/json' }).end('{"ok":false,"error":"local"}'); return; }
   let file = normalize(join(DIST, url));
   if (!file.startsWith(normalize(DIST))) { res.writeHead(403).end(); return; }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   else if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
+  // The redirects Cloudflare applies on the live site (dist/_redirects), such as archived service pages
+  if (!existsSync(file) && existsSync(join(DIST, '_redirects'))) {
+    const rule = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).find((r) => r[0] === url && r.length === 3);
+    if (rule) { res.writeHead(302, { Location: rule[1], 'Cache-Control': 'no-store' }).end(); return; }
+  }
   let status = 200;
-  if (!existsSync(file)) { status = 404; file = join(DIST, '404.html'); }
+  if (!existsSync(file)) { status = 404; file = join(DIST, url.startsWith('/ar/') ? 'ar/404.html' : '404.html'); }
   if (!existsSync(file)) { res.writeHead(404).end('Not found (is the build finished?)'); return; }
   const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
   let body;
